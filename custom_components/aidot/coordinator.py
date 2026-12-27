@@ -6,7 +6,6 @@ import logging
 import aiohttp
 from typing import override
 
-from aidot.client import AidotClient
 from aidot.const import (
     CONF_ACCESS_TOKEN,
     CONF_AES_KEY,
@@ -24,6 +23,7 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
+from .bounded_client import BoundedAidotClient
 from .const import DOMAIN
 
 type AidotConfigEntry = ConfigEntry[AidotDeviceManagerCoordinator]
@@ -84,7 +84,7 @@ class AidotDeviceManagerCoordinator(DataUpdateCoordinator[None]):
             name=DOMAIN,
             update_interval=UPDATE_DEVICE_LIST_INTERVAL,
         )
-        self.client = AidotClient(
+        self.client = BoundedAidotClient(
             session=async_get_clientsession(hass),
             token=config_entry.data,
         )

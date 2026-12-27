@@ -103,7 +103,7 @@ class TestCoordinatorOffline(unittest.IsolatedAsyncioTestCase):
 
     def test_manifest_and_unique_identifier_contract(self):
         manifest = json.loads((COMPONENT / "manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["version"], "1.1.61")
+        self.assertEqual(manifest["version"], "1.1.62")
         self.assertEqual(manifest["requirements"], ["python-aidot==0.3.60"])
         light = (COMPONENT / "light.py").read_text(encoding="utf-8")
         self.assertIn("self._attr_unique_id = coordinator.device_client.info.dev_id", light)
